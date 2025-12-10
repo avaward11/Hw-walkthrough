@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>How to Play — Clash Royale (Quick Guide)</title>
+
+  <style>
+    :root{
+      --bg:#0b0f14;              /* deep near-black */
+      --card:#0f1720;            /* slightly lighter card background */
+      --accent1:#7c5cff;         /* vivid purple */
+      --accent2:#00d4ff;         /* cyan */
+      --accent3:#ff6b6b;         /* coral/red */
+      --muted:#98a1ad;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --maxw:900px;
+      --sans: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family:var(--sans);
+      background:
+        radial-gradient(1200px 400px at 10% 10%, rgba(124,92,255,0.06), transparent 6%),
+        radial-gradient(800px 300px at 90% 90%, rgba(0,212,255,0.03), transparent 8%),
+        var(--bg);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .container{
+      max-width:var(--maxw);
+      margin:40px auto;
+      padding:28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      box-shadow: 0 8px 30px rgba(2,6,23,0.7), inset 0 1px 0 rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    header{
+      text-align:center;
+      margin-bottom:20px;
+    }
+
+    h1{
+      margin:0;
+      font-size:clamp(1.6rem, 2.8vw, 2.4rem);
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight:700;
+    }
+
+    .subtitle{
+      margin-top:8px;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    .main {
+      display:grid;
+      grid-template-columns: 1fr 340px;
+      gap:20px;
+      align-items:start;
+    }
+
+    @media (max-width:880px){
+      .main{ grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:18px;
+      border:1px solid rgba(255,255,255,0.02);
+      box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+    }
+
+    .howto ul{
+      margin:0;
+      padding-left:1.1rem;
+      line-height:1.6;
+      color:#e7f0fb;
+    }
+
+    .howto li{
+      margin:0.9rem 0;
+      font-size:1rem;
+    }
+
+    .howto li strong{ color:var(--accent2); }
+
+    .tips{
+      margin-top:8px;
+      font-size:0.95rem;
+      color:var(--muted);
+    }
+
+    .aside h3{
+      margin:0 0 12px 0;
+      font-size:1.05rem;
+      color: #f6f9ff;
+    }
+
+    .links a{
+      display:block;
+      padding:8px 10px;
+      margin:8px 0;
+      border-radius:10px;
+      text-decoration:none;
+      color:var(--accent1);
+      background: linear-gradient(90deg, rgba(124,92,255,0.06), rgba(0,212,255,0.02));
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    .deck-preview{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .card-pill{
+      padding:8px 10px;
+      border-radius:10px;
+      background: var(--glass);
+      border:1px solid rgba(255,255,255,0.02);
+      font-weight:600;
+      color:var(--muted);
+      font-size:0.9rem;
+    }
+
+    footer{
+      margin-top:18px;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.9rem;
+    }
+
+    .accent-row{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      margin:18px 0;
+    }
+
+    .accent{
+      width:44px;
+      height:8px;
+      border-radius:8px;
+    }
+
+    .accent.p1{ background: linear-gradient(90deg, var(--accent1), var(--accent2)); }
+    .accent.p2{ background: linear-gradient(90deg, var(--accent2), var(--accent3)); }
+    .accent.p3{ background: linear-gradient(90deg, var(--accent3), var(--accent1)); }
+
+    .note{
+      margin-top:12px;
+      padding:10px 12px;
+      border-radius:10px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+      border:1px dashed rgba(255,255,255,0.02);
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    .cta{
+      display:inline-block;
+      margin-top:12px;
+      padding:10px 14px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:700;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color:#08101a;
+      box-shadow:0 6px 18px rgba(124,92,255,0.12);
+    }
+
+    .small{
+      font-size:0.9rem;
+      color:var(--muted);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <h1>How to Play Clash Royale</h1>
+      <div class="subtitle">Quick, friendly steps to start winning battles — basics, strategy, and next moves.</div>
+    </header>
+
+    <div class="main">
+      <section class="card howto" aria-labelledby="steps-heading">
+        <h2 id="steps-heading" style="font-size:1.1rem;margin:0 0 12px 0;color:#f7fbff;">Step-by-step guide</h2>
+
+        <ul>
+          <li><strong>Know the goal:</strong> each match is 1v1 (or 2v2) where you destroy your opponent's towers. Crown the King Tower to instantly win.</li>
+
+          <li><strong>Understand elixir:</strong> elixir is your resource (regenerates over time). Play cards in an efficient elixir rhythm — don't overspend unless it wins you a tower.</li>
+
+          <li><strong>Build a balanced deck:</strong> include a win condition (e.g., Hog, Giant, Miner), cheap cycle cards, a defensive building or unit, at least one spell (Fireball, Zap), and 1–2 versatile counters.</li>
+
+          <li><strong>Learn troop interactions:</strong> know what counters what (splash kills hordes, single-target melts tanks). Positioning and timing matter — place ranged troops to kite, not tanking all damage.</li>
+
+          <li><strong>Manage tempo:</strong> defend smart, then counter-push. A successful defense creates value (elixir advantage) you can convert into a push.</li>
+
+          <li><strong>Trade towers correctly:</strong> if you take one crown tower early, don't overcommit and lose all your elixir; instead convert defence into a steady push.</li>
+
+          <li><strong>Use spells wisely:</strong> spells can secure damage on towers or clear counters. Save big spells for clustered troops or high-value targets.</li>
+
+          <li><strong>Adapt to the opponent:</strong> watch the first plays to identify their win condition and counters. Build your response plan around what they have.</li>
+
+          <li><strong>Double Elixir & OT:</strong> in double elixir and overtime, heavier pushes become viable — defend well and punish overcommitments.</li>
+
+          <li><strong>Practice and review:</strong> watch replays to spot mistakes, refine placement, and tune your deck. Join a clan to request cards and get friendly challenges.</li>
+        </ul>
+
+        <div class="tips small">
+          Quick tips: Keep one low-cost card to cycle back to your win condition quickly. Avoid dropping the win condition at the bridge if the opponent has a ready counter — bait it out first.
+        </div>
+
+        <div class="accent-row" aria-hidden="true">
+          <div class="accent p1"></div>
+          <div class="accent p2"></div>
+          <div class="accent p3"></div>
+        </div>
+
+        <div class="note">
+          Want a simple practice routine? 1) Pick a single win condition deck. 2) Play 10 friendly battles focusing on elixir trades and placements. 3) Watch two replays and note 3 placement mistakes to fix.
+        </div>
+
+      </section>
+
+      <aside class="card aside" aria-labelledby="useful-links">
+        <h3 id="useful-links">Helpful links & resources</h3>
+
+        <div class="links">
+          <a href="https://supercell.com/en/games/clash-royale/" target="_blank" rel="noopener noreferrer">Official Clash Royale — Supercell</a>
+          <a href="https://clashroyale.fandom.com/" target="_blank" rel="noopener noreferrer">Clash Royale Wiki (cards, stats, mechanics)</a>
+          <a href="https://help.supercellsupport.com/clash-royale/en/" target="_blank" rel="noopener noreferrer">Supercell Support & FAQ</a>
+          <a href="https://www.youtube.com/c/ClashRoyale" target="_blank" rel="noopener noreferrer">Official Clash Royale YouTube</a>
+        </div>
+
+        <h3 style="margin-top:14px;">Starter deck ideas</h3>
+        <div class="deck-preview">
+          <div class="card-pill">Hog Cycle</div>
+          <div class="card-pill">Giant Beatdown</div>
+          <div class="card-pill">Miner Control</div>
+          <div class="card-pill">X-Bow Siege</div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <a class="cta" href="https://clashroyale.fandom.com/wiki/Decks" target="_blank" rel="noopener noreferrer">Browse deck examples</a>
+        </div>
+
+      </aside>
+    </div>
+
+    <footer>
+      <div class="small">Made with ♥ for new players. Want this as a printable handout? Save this page as PDF from your browser's Print dialog.</div>
+    </footer>
+  </div>
+</body>
+</html>

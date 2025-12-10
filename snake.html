@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pink Snake Game</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #fff0f7, #ffffff);
+    color: #5a2a3b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 900px;
+    width: 100%;
+    background: #ffe6f1;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(255,150,200,0.3);
+  }
+
+  h1 {
+    text-align: center;
+    color: #ff4f9a;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #9b5f7a;
+    margin-bottom: 18px;
+  }
+
+  canvas {
+    display: block;
+    margin: auto;
+    background: #fffafc;
+    border-radius: 12px;
+  }
+
+  .info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    font-weight: bold;
+    color: #ff4f9a;
+  }
+
+  .controls {
+    margin-top: 16px;
+    background: #fff3fa;
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  button {
+    background: #ffb3d6;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-weight: bold;
+    color: #5a2a3b;
+    cursor: pointer;
+    margin-right: 6px;
+  }
+
+  button:hover {
+    background: #ff93c6;
+  }
+
+  input[type=range] {
+    width: 100%;
+  }
+
+  .small {
+    font-size: 0.85rem;
+    color: #8f5a71;
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🍓 Pink Snake</h1>
+  <div class="subtitle">Eat fruit, grow longer, don’t crash 💖</div>
+
+  <canvas id="game" width="400" height="400"></canvas>
+
+  <div class="info">
+    <div id="score">Score: 0</div>
+    <div id="highscore">High: 0</div>
+  </div>
+
+  <div class="controls">
+    <label>Speed: <span id="speedLabel">8</span></label>
+    <input type="range" min="3" max="16" value="8" id="speed">
+
+    <div style="margin-top:10px;">
+      <button id="start">Start</button>
+      <button id="pause">Pause</button>
+      <button id="reset">Reset</button>
+    </div>
+
+    <div class="small">
+      Controls: Arrow keys or WASD • Space = pause
+    </div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const gridSize = 20;
+const cellSize = canvas.width / gridSize;
+
+const fruits = ["🍎","🍓","🍒","🍇","🍑"];
+
+let snake, direction, nextDirection, food, score, speed, running, timer;
+let highscore = localStorage.getItem("pinkSnakeHigh") || 0;
+
+const scoreEl = document.getElementById("score");
+const highEl = document.getElementById("highscore");
+highEl.textContent = "High: " + highscore;
+
+function resetGame() {
+  snake = [
+    {x:10,y:10},
+    {x:11,y:10}
+  ];
+  direction = {x:1,y:0};
+  nextDirection = {x:1,y:0};
+  placeFood();
+  score = 0;
+  running = false;
+  updateScore();
+  draw();
+}
+
+function placeFood() {
+  let valid = false;
+  while (!valid) {
+    food = {
+      x: Math.floor(Math.random()*gridSize),
+      y: Math.floor(Math.random()*gridSize),
+      emoji: fruits[Math.floor(Math.random()*fruits.length)]
+    };
+    valid = !snake.some(s => s.x === food.x && s.y === food.y);
+  }
+}
+
+function updateScore() {
+  scoreEl.textContent = "Score: " + score;
+  if (score > highscore) {
+    highscore = score;
+    localStorage.setItem("pinkSnakeHigh", highscore);
+    highEl.textContent = "High: " + highscore;
+  }
+}
+
+function drawCell(x,y,color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x*cellSize+1, y*cellSize+1, cellSize-2, cellSize-2);
+}
+
+function draw() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  // Draw fruit
+  ctx.font = `${cellSize}px serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(food.emoji, (food.x+0.5)*cellSize, (food.y+0.6)*cellSize);
+
+  // Draw snake
+  snake.forEach((s,i)=>{
+    drawCell(s.x,s.y, i === snake.length-1 ? "#ff4f9a" : "#ff9cc9");
+  });
+}
+
+function step() {
+  if (!running) return;
+
+  direction = nextDirection;
+  const head = snake[snake.length-1];
+  const nx = head.x + direction.x;
+  const ny = head.y + direction.y;
+
+  // Collision
+  if (nx<0 || ny<0 || nx>=gridSize || ny>=gridSize || snake.some(s=>s.x===nx && s.y===ny)) {
+    running = false;
+    return;
+  }
+
+  snake.push({x:nx,y:ny});
+
+  if (nx === food.x && ny === food.y) {
+    score++;
+    updateScore();
+    placeFood();
+  } else {
+    snake.shift();
+  }
+
+  draw();
+  timer = setTimeout(step, 1000/speed);
+}
+
+function startGame() {
+  if (!running) {
+    running = true;
+    step();
+  }
+}
+
+function pauseGame() {
+  running = false;
+  clearTimeout(timer);
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === " ") pauseGame();
+  if (["ArrowUp","w","W"].includes(e.key) && direction.y !== 1) nextDirection={x:0,y:-1};
+  if (["ArrowDown","s","S"].includes(e.key) && direction.y !== -1) nextDirection={x:0,y:1};
+  if (["ArrowLeft","a","A"].includes(e.key) && direction.x !== 1) nextDirection={x:-1,y:0};
+  if (["ArrowRight","d","D"].includes(e.key) && direction.x !== -1) nextDirection={x:1,y:0};
+});
+
+document.getElementById("start").onclick = startGame;
+document.getElementById("pause").onclick = pauseGame;
+document.getElementById("reset").onclick = ()=>{ pauseGame(); resetGame(); };
+
+const speedSlider = document.getElementById("speed");
+const speedLabel = document.getElementById("speedLabel");
+speed = speedSlider.value;
+speedLabel.textContent = speed;
+speedSlider.oninput = () => {
+  speed = speedSlider.value;
+  speedLabel.textContent = speed;
+};
+
+resetGame();
+</script>
+
+</body>
+</html>
